@@ -28,7 +28,7 @@ bool SubString(SString &Sub, SString S, int pos,int len){
     // 子串是否越界
     if(pos+len > S.length) return false;
     for(int i = pos; i<pos + len;i++)
-        Sub.ch[i-pos] == S.ch[i];
+        Sub.ch[i-pos] = S.ch[i];
     Sub.length = len;
 }
 
