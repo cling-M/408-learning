@@ -36,7 +36,6 @@ void Inorder(ThreadNode *T){
         visit(p);
     }
 }
-
 // 中序线索二叉树找中序前序
 // 有了前面的基础就可以发现了 中序遍历的前序 也就是 当前的节点的 左孩子的「右孩子」的循环
 ThreadNode *Lastnode(ThreadNode *p){
