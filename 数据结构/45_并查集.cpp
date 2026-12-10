@@ -39,7 +39,8 @@ int FInd(int S[],int x){
     while (S[x] >= 0) { //循环找到x的根
         x = S[x]
     }
-    return x;
+    return x; 
+    //最坏时间复杂度是O(n)
 }
 
 void Union(int S[],int Root1,int Root2){
@@ -48,4 +49,30 @@ void Union(int S[],int Root1,int Root2){
         return;
     }
     S[Root2] = Root1;
+    //最坏时间复杂度是O(1)
 }
+
+//如果知道两个函数 想给他们所在的类进行归并 那么就可以先Find 再Union 
+
+
+//对并查集进行优化：
+//思路：
+//  主要是Find函数 他的查找 是直接去找他的父节点 那么我们就可以 通过降低这个树的高度 来使时间复杂度降低 
+//  所以可以让一个小树 合并到一个大树当中 那么虽然树的深度不变 所展示的东西会更多
+//  
+//  1 用根节点的绝对值表示树的节点总数 
+//  2 Union操作 让小树合并到大树 
+void fix_Union(int S[],int root1,int root2){
+    if(root1 = root2) return;
+    if(S[root2] > S[root1]) { //用负数来存储节点 数字更小的 它的节点数更加的多
+        S[root1] += S[root2]; //累加节点总数
+        S[root2] = root1; //小树合并到大树
+    }else{
+        S[root2] += S[root1];  //累加节点总数
+        S[root1] = root2;   //小树合并成为大树
+    }
+}
+//优化之后的数的高度 就 不会超过log2n + 1 
+// 优化之后的 Find 的 时间复杂度 就不会超过log2n
+
+
